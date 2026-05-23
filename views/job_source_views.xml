@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_market_scout_source_tree" model="ir.ui.view">
+        <field name="name">market.scout.source.tree</field>
+        <field name="model">market.scout.source</field>
+        <field name="arch" type="xml">
+           <tree string="Sources">
+             <field name="name" />
+             <field name="source_url" />
+             <field name="last_scraped"/>
+             <field name="best_job" />
+             <field name="state" />
+           </tree>
+        </field>
+    </record>
+
+    <record id="view_market_scout_source_form" model="ir.ui.view">
+        <field name="name">market.scout.source.form</field>
+        <field name="model">market.scout.source</field>
+        <field name="arch" type="xml">
+          <form string="Sources">
+             <header>
+                <button name="action_fetch_data" string="Scrape Data" type="object" class="oe_highlight"/>
+                <field name="state" widget="statusbar"/>
+             </header>
+             <sheet>
+                <div class="oe_title">
+                    <h1><field name="name" placeholder="e.g. LinkedIn / Rozee.pk"/></h1>
+                </div>
+                <group>
+                    <field name="source_url" widget="url"/>
+                    <field name="best_job" />
+                    <field name="last_scraped" readonly="1" />
+                </group>
+             </sheet>
+          </form>
+        </field>
+    </record>
+
+    <record id="action_market_scout_source" model="ir.actions.act_window">
+        <field name="name">Job Sources</field>
+        <field name="res_model">market.scout.source</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_market_scout_root" name="Market Scout" sequence="10"/>
+    <menuitem id="menu_market_scout_source" name="Sources" parent="menu_market_scout_root" action="action_market_scout_source" sequence="10"/>
+
+</odoo>

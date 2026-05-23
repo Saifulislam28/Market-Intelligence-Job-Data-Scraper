@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Standard User Form Fix -->
+    <record id="view_users_form_inherit_market_scout" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.market.scout</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- Notebook ke andar end mein naya page add karne ke liye -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Market Scout" name="market_scout">
+                    <group>
+                        <field name="employee_skills" placeholder="e.g. Python, Odoo, Django"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Preferences Form (Pehle wala hi rehne dein, ye sahi hai) -->
+    <record id="view_users_form_simple_modif_inherit" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='preferences']" position="after">
+                <group string="Market Scout Preferences">
+                    <field name="employee_skills" placeholder="e.g. Python, Odoo, Django"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
